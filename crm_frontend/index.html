@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Médico Simples</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CRM Médico Simples</h1>
+            <p>Sistema de Gestão de Pacientes, Médicos e Consultas</p>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="section">
+            <h2>Dashboard</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Pacientes</h3>
+                    <p class="stat-number" id="total-patients">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Médicos</h3>
+                    <p class="stat-number" id="total-doctors">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Consultas Agendadas</h3>
+                    <p class="stat-number" id="scheduled-appointments">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Consultas Realizadas</h3>
+                    <p class="stat-number" id="completed-appointments">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navegação -->
+        <nav class="tabs">
+            <button class="tab-button active" onclick="showTab('patients')">Pacientes</button>
+            <button class="tab-button" onclick="showTab('doctors')">Médicos</button>
+            <button class="tab-button" onclick="showTab('appointments')">Consultas</button>
+        </nav>
+
+        <!-- Seção Pacientes -->
+        <section id="patients-section" class="tab-content active">
+            <h2>Gerenciar Pacientes</h2>
+            <button class="btn btn-primary" onclick="showPatientForm()">Adicionar Paciente</button>
+
+            <div id="patient-form-container" style="display: none;">
+                <h3 id="patient-form-title">Novo Paciente</h3>
+                <form id="patient-form">
+                    <input type="hidden" id="patient-id">
+                    <div class="form-group">
+                        <label>Nome Completo*</label>
+                        <input type="text" id="patient-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CPF*</label>
+                        <input type="text" id="patient-cpf" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Data de Nascimento*</label>
+                        <input type="date" id="patient-birth" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Telefone*</label>
+                        <input type="tel" id="patient-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="patient-email">
+                    </div>
+                    <div class="form-group">
+                        <label>Endereço</label>
+                        <input type="text" id="patient-address">
+                    </div>
+                    <div class="form-group">
+                        <label>Histórico Médico</label>
+                        <textarea id="patient-history" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Alergias</label>
+                        <textarea id="patient-allergies" rows="2"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success">Salvar</button>
+                        <button type="button" class="btn btn-secondary" onclick="cancelPatientForm()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <table id="patients-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>CPF</th>
+                            <th>Data Nasc.</th>
+                            <th>Telefone</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patients-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Seção Médicos -->
+        <section id="doctors-section" class="tab-content">
+            <h2>Gerenciar Médicos</h2>
+            <button class="btn btn-primary" onclick="showDoctorForm()">Adicionar Médico</button>
+
+            <div id="doctor-form-container" style="display: none;">
+                <h3 id="doctor-form-title">Novo Médico</h3>
+                <form id="doctor-form">
+                    <input type="hidden" id="doctor-id">
+                    <div class="form-group">
+                        <label>Nome Completo*</label>
+                        <input type="text" id="doctor-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CRM*</label>
+                        <input type="text" id="doctor-crm" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Especialidade*</label>
+                        <input type="text" id="doctor-specialty" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Telefone*</label>
+                        <input type="tel" id="doctor-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="doctor-email">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success">Salvar</button>
+                        <button type="button" class="btn btn-secondary" onclick="cancelDoctorForm()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <table id="doctors-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>CRM</th>
+                            <th>Especialidade</th>
+                            <th>Telefone</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="doctors-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Seção Consultas -->
+        <section id="appointments-section" class="tab-content">
+            <h2>Gerenciar Consultas</h2>
+            <button class="btn btn-primary" onclick="showAppointmentForm()">Agendar Consulta</button>
+
+            <div id="appointment-form-container" style="display: none;">
+                <h3 id="appointment-form-title">Nova Consulta</h3>
+                <form id="appointment-form">
+                    <input type="hidden" id="appointment-id">
+                    <div class="form-group">
+                        <label>Paciente*</label>
+                        <select id="appointment-patient" required>
+                            <option value="">Selecione um paciente</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Médico*</label>
+                        <select id="appointment-doctor" required>
+                            <option value="">Selecione um médico</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Data*</label>
+                        <input type="date" id="appointment-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Horário*</label>
+                        <input type="time" id="appointment-time" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Motivo*</label>
+                        <input type="text" id="appointment-reason" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Observações</label>
+                        <textarea id="appointment-notes" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Status*</label>
+                        <select id="appointment-status" required>
+                            <option value="agendada">Agendada</option>
+                            <option value="realizada">Realizada</option>
+                            <option value="cancelada">Cancelada</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success">Salvar</button>
+                        <button type="button" class="btn btn-secondary" onclick="cancelAppointmentForm()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="table-container">
+                <table id="appointments-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Paciente</th>
+                            <th>Médico</th>
+                            <th>Data</th>
+                            <th>Horário</th>
+                            <th>Motivo</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointments-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
